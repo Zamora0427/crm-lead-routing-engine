@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>CRM lead routing · Anthony Zamora</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="orbit.js"></script>
+  <script defer src="routing.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <canvas aria-hidden="true"></canvas>
+  <div class="brand"><b>AZ<span>.</span></b> Anthony Zamora <span class="discipline"> / &nbsp; Marketing Technology</span></div>
+  <h1>CRM lead routing</h1>
+  <p>Change a rule. See who gets the lead and why others go to review.</p>
+</header>
+<main>
+  <div class="bar">
+    <label>Assignment <select id="strategy"><option value="rotate">Round robin</option><option value="least">Least loaded</option></select></label>
+    <label>Capacity <select id="limit"><option value="">Team limits</option><option value="1">One per rep</option><option value="3">Three per rep</option></select></label>
+    <label><input type="checkbox" id="away"> Ivy is away</label>
+    <button id="reset" class="push">Reset</button>
+  </div>
+  <div class="split">
+    <section><div class="entry"><h2>Event ledger</h2><output id="totals"></output></div><div id="ledger" class="list"></div></section>
+    <aside>
+      <div id="detail" aria-live="polite"></div>
+      <label class="entry space">First lead’s owner<select id="owner"><option value="">Automatic</option><option>Ivy</option><option>Luca</option><option>Finn</option></select></label>
+      <h3 class="rule">Workload by rep</h3><div id="reps"></div>
+    </aside>
+  </div>
+</main>
+<footer><span>Fictional records · Runs locally in your browser</span><a href="https://agency.zamoramarketing.com/marketing-portfolio" rel="noreferrer">Explore the portfolio ↗</a></footer>
+</body>
+</html>
