@@ -68,6 +68,14 @@ Do not activate an external workflow or send messages until I approve.
 - Consent, opt-out and ownership changes follow approved rules.
 - Every event has an auditable outcome before production rollout.
 
+## Try a custom batch
+
+1. Choose **Team limits** and open **Edit team and sample leads**. Move Rae to West, raise her limit to 4 and mark Luca away. The ledger recalculates immediately. Rae has one slot left. A fixed capacity in the top bar overrides the individual limits.
+2. Add event 12 for Sample 1 in West with Rae as the requested owner. Add the same number and fields to see a replay. Change the territory but keep number 12 to send a conflict to review. Try a new number with permission off.
+3. **Undo last** removes the last added event. Add up to 50 fictional events per batch. **Export ledger** saves JSON with delivery order, event number, contact code, region, permission, requested owner, outcome and assigned rep. Contact codes are local to the batch. The export omits addresses, notes and traces.
+
+Inputs are limited to fictional choices. All edits are in memory. Reset or reload to return to the original batch. A downloaded file stays on your device.
+
 ## Explore the rules
 
 1. Switch on **Ivy is away**. The first West lead moves to Luca. Its duplicate follows the existing owner without consuming another slot.
@@ -101,7 +109,7 @@ Node.js 22 or later, no dependency installation.
 node --test
 ```
 
-[Eight tests](routing.test.js) exercise replay safety, explicit ownership, identity matching, malformed inputs, opt-outs, workload caps, rotation and repeatability.
+The [automated tests](routing.test.js) exercise replay safety, explicit ownership, identity matching, malformed inputs, opt-outs, workload caps, rotation, sample validation and redacted exports.
 
 ## Example scope
 

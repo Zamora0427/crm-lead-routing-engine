@@ -41,3 +41,36 @@ test('least load compensates for explicit ownership', () => {
   assert.equal(route(batch).rows[1].agent,'Ivy');
 });
 test('pure replay across runs', () => assert.deepEqual(route(events),route(events)));
+
+const {people,sample,exportLedger} = require('./routing');
+const trial = {number:12,contact:'sample1',region:'West',consent:true};
+test('territory and individual capacity change assignment without changing defaults',()=>{
+  const roster = people.map(p=>({...p,region:'East',limit:1}));
+  roster[2].region='West';
+  const batch=[sample(trial),sample({...trial,number:13,contact:'sample2'})];
+  const run=route(batch,{roster});
+  assert.equal(run.rows[0].agent,'Rae');
+  assert.equal(run.rows[1].state,'Review');
+  assert.equal(route(batch,{roster,away:['Rae']}).rows[0].state,'Review');
+  assert.equal(route(batch,{roster,limit:3}).load.Rae,2);
+  assert.equal(route(batch).rows[0].agent,'Ivy');
+  assert.throws(()=>route(batch,{roster:roster.slice(1)}));
+  roster[0].limit=0;
+  assert.throws(()=>route(batch,{roster}));
+});
+test('sample additions test permission, ownership, replay and conflict',()=>{
+  const item=sample(trial);
+  const batch=[item,item,{...item,region:'East'},sample({...trial,number:13}),
+    sample({...trial,number:14,consent:false}),sample({...trial,number:15,contact:'sample2',owner:'Rae'})];
+  assert.deepEqual(route(batch).rows.map(r=>r.state),
+    ['Assigned','Replay','Review','Duplicate','Held','Review']);
+  for(const field of [{contact:'name@example.test'},{region:'other'},{number:0},{number:1.4},
+    {number:100},{owner:'other'},{consent:'yes'}])assert.throws(()=>sample({...trial,...field}));
+});
+test('export assigns stable opaque contact codes and strips nonlisted input',()=>{
+  const data=exportLedger([...events,{id:'free',region:'free',email:'free@example.test',owner:'free',consent:true}]);
+  assert.equal(data[3].contact,data[0].contact);
+  assert.equal(data[3].assigned,data[0].assigned);
+  assert.equal(data.at(-1).event,null);
+  assert.doesNotMatch(JSON.stringify(data),/free|@|email|trace|reason/i);
+});

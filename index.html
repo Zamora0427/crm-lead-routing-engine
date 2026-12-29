@@ -25,11 +25,36 @@
     <label><input type="checkbox" id="away"> Ivy is away</label>
     <button id="reset" class="push">Reset</button>
   </div>
+  <details id="editor">
+    <summary>Edit team and sample leads</summary>
+    <p class="small">Changes rerun the entire fictional batch. Reset restores the original team and events.</p>
+    <div class="setup">
+      <div>
+        <h3>Team rules</h3>
+        <div id="team"></div>
+        <p class="small" id="limitNote"></p>
+      </div>
+      <form id="sample">
+        <h3>Try a fictional inquiry</h3>
+        <div class="sampleFields">
+          <label>Event number<input type="number" id="number" min="12" max="99" value="12" required></label>
+          <label>Contact<select id="contact"><option value="sample1">Sample 1</option><option value="sample2">Sample 2</option><option value="sample3">Sample 3</option><option value="sample4">Sample 4</option><option value="june">June · Q01</option><option value="mira">Mira · Q02</option></select></label>
+          <label>Territory<select id="region"><option>West</option><option>East</option><option>North</option></select></label>
+          <label>Requested owner<select id="requested"><option value="">Automatic</option></select></label>
+        </div>
+        <label class="consent"><input id="consent" type="checkbox" checked> Permission to follow up</label>
+        <div class="group"><button id="add" class="primary">Add event</button><button id="undo" type="button">Undo last</button></div>
+        <p id="notice" class="small" role="status"></p>
+      </form>
+    </div>
+  </details>
   <div class="split">
-    <section><div class="entry"><h2>Event ledger</h2><output id="totals"></output></div><div id="ledger" class="list"></div></section>
+    <section><div class="entry"><h2>Event ledger</h2><output id="totals"></output></div>
+      <div class="entry space"><button id="download">Export ledger ↓</button><small>JSON · Contact codes only</small></div>
+      <div id="ledger" class="list"></div></section>
     <aside>
       <div id="detail" aria-live="polite"></div>
-      <label class="entry space">First lead’s owner<select id="owner"><option value="">Automatic</option><option>Ivy</option><option>Luca</option><option>Finn</option></select></label>
+      <label class="entry space">First lead’s owner<select id="owner"><option value="">Automatic</option><option>Ivy</option><option>Luca</option><option>Finn</option><option>Rae</option></select></label>
       <h3 class="rule">Workload by rep</h3><div id="reps"></div>
     </aside>
   </div>

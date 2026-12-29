@@ -21,9 +21,22 @@ const Routing = (() => {
     region, consent, owner
   }));
 
-  // Recompute from a snapshot. The ledger stores one outcome for each unique event.
-  function route(batch, {away = [], limit, strategy = 'rotate'} = {}) {
-    const load = Object.fromEntries(people.map(p => [p.id,0]));
+  function sample({number, contact, region, consent, owner}) {
+    if (!Number.isInteger(number) || number < 12 || number > 99 ||
+        !['june','mira','sample1','sample2','sample3','sample4'].includes(contact) ||
+        ![...regions,'North'].includes(region) || typeof consent !== 'boolean' ||
+        (owner !== undefined && !people.some(p=>p.id===owner))) {
+      throw new Error('Choose a listed sample and event number from 12 to 99.');
+    }
+    return {id:'Q'+number, email:contact+'@example.invalid',region,consent,owner};
+  }
+
+  // Recompute from a snapshot. The ledger stores one outcome per delivery.
+  function route(batch, {away = [], limit, strategy = 'rotate', roster = people} = {}) {
+    if (!Array.isArray(roster) || roster.length !== people.length ||
+        roster.some((p,i)=>p.id!==people[i].id || !regions.includes(p.region) ||
+          !Number.isInteger(p.limit) || p.limit<1 || p.limit>9)) throw new Error('Invalid roster');
+    const load = Object.fromEntries(roster.map(p => [p.id,0]));
     const cursor = {West:0, East:0};
     const contacts = new Map(), seen = new Map();
     const rows = batch.map(event => {
@@ -47,7 +60,7 @@ const Routing = (() => {
       }
       trace.push('No existing contact');
       if (!regions.includes(region)) return finish('Review','No territory match');
-      const team = people.filter(p => p.region === region);
+      const team = roster.filter(p => p.region === region);
       const available = p => !away.includes(p.id) && load[p.id] < (limit ?? p.limit);
       trace.push(region + ' territory');
       let selected;
@@ -69,6 +82,20 @@ const Routing = (() => {
     });
     return {rows,load};
   }
-  return {people,events,route};
+  // Explicit allowlist. Never export contact fields, input text, reasons or traces.
+  function exportLedger(batch,options) {
+    const ids = new Map();
+    const rep = name => people.some(p=>p.id===name) ? name : null;
+    return route(batch,options).rows.map((row,i)=>{
+      if (!ids.has(row.email)) ids.set(row.email, 'C'+(ids.size+1));
+      return {
+        delivery:i+1, event:/^Q[0-9]{2}$/.test(row.id)?row.id:null, contact:ids.get(row.email),
+        region:[...regions,'North'].includes(row.region)?row.region:null,
+        consent:batch[i].consent===true, requested:rep(batch[i].owner),
+        outcome:row.state, assigned:rep(row.agent)
+      };
+    });
+  }
+  return {people,events,route,sample,exportLedger};
 })();
 if (typeof module !== 'undefined') module.exports = Routing;
