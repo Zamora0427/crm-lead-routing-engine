@@ -43,6 +43,6 @@ node --test
 
 ## Project notes
 
-Anthony Zamora selected the use case and project direction. OpenAI Codex assisted with implementation, fictional data, tests and documentation. All records and outcomes are illustrative. No customer data, employer code or production configuration is included.
+Inspired by real-world CRM lead-routing scenarios involving duplicate inquiries, existing ownership, territory rules and rep availability. All records and outcomes are illustrative. No customer data, employer code or production configuration is included.
 
 [Anthony Zamora’s portfolio](https://agency.zamoramarketing.com/marketing-portfolio?view=lab#crm) · [GitHub profile](https://github.com/Zamora0427)
