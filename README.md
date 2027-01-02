@@ -2,6 +2,10 @@
 
 One prospect submits a second form in another territory. Should a second rep get the lead? Open the ledger, select **Q04** and trace the decision back to Q01.
 
+![AZ · Business Automation Playbooks · CRM Lead Routing](banner.svg)
+
+**[Download Interactive Demo](https://github.com/Zamora0427/crm-lead-routing-engine/raw/refs/heads/main/demo.zip)** · Unzip and open `crm-lead-routing-engine.html`. Choose **Quick tour** to jump to each control. The sample runs locally with fictional data.
+
 **[Download the playbook](https://github.com/Zamora0427/crm-lead-routing-engine/archive/refs/heads/main.zip)** · Extract the ZIP and open `index.html` in a modern browser. No sign-in, server or API keys.
 
 ![Interactive routing ledger showing a duplicate inquiry, the ownership decision and team workload](preview.jpg)
@@ -116,3 +120,12 @@ The [automated tests](routing.test.js) exercise replay safety, explicit ownershi
 Inspired by real-world CRM lead-routing scenarios involving duplicate inquiries, existing ownership, territory rules and rep availability. All records and outcomes are illustrative. No customer data, employer code or production configuration is included.
 
 [Anthony Zamora’s portfolio](https://agency.zamoramarketing.com/marketing-portfolio?view=lab#crm) · [GitHub profile](https://github.com/Zamora0427)
+
+## Check the download
+
+In the full project folder, run `python -m unittest -v test_demo` with Python 3.10 or newer. It compares the single-file demo with the source and checks the tour links. After editing the included files, run `python test_demo.py --build` to refresh the ZIP. No dependencies or network connection are needed.
+
+## Related playbooks
+
+- [Test what happens before a lead reaches the ledger](https://github.com/Zamora0427/crm-integration-lab) · CRM Integration Lab
+- [Trace the next step from intent to deal stage](https://github.com/Zamora0427/revops-automation-lab) · RevOps Automation Lab

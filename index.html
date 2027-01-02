@@ -7,6 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>CRM lead routing · Anthony Zamora</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tour.css">
   <script defer src="orbit.js"></script>
   <script defer src="routing.js"></script>
   <script defer src="app.js"></script>
@@ -19,6 +20,14 @@
   <p>Change a rule. See who gets the lead and why others go to review.</p>
 </header>
 <main>
+  <details class="az-guide">
+    <summary><span>Quick tour</span><span>Who owns the second inquiry?</span></summary>
+    <ol>
+      <li><a href="#ledger">1. Find the repeat</a>Select Q04. The same person submitted Q01 in a different territory. Check the owner.</li>
+      <li><a href="#away">2. Change availability</a>Turn on Ivy is away. The first West assignment moves to Luca.</li>
+      <li><a href="#detail">3. Compare both records</a>Q04 follows Luca too. Check the workload below the decision. A duplicate uses no extra slot.</li>
+    </ol>
+  </details>
   <div class="bar">
     <label>Assignment <select id="strategy"><option value="rotate">Round robin</option><option value="least">Least loaded</option></select></label>
     <label>Capacity <select id="limit"><option value="">Team limits</option><option value="1">One per rep</option><option value="3">Three per rep</option></select></label>
